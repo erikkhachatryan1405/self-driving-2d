@@ -22,6 +22,11 @@ class Car:
     def move(self, steer):
         """steer: -1.0 = full left, 0.0 = straight, +1.0 = full right."""
         # TODO Step 7: turn the car, then move it forward along its heading.
+        steer = max(-1.0, min(1.0, steer))  # 1. keep steer between -1 and +1
+        self.heading += steer * TURN_RATE  # 2. turn
+        rad = math.radians(self.heading)  # 3. degrees to radians
+        self.x += math.cos(rad)*self.speed  # 4. move forward in x
+        self.y += math.sin(rad) *self.speed  # and in y
         pass
 
     def draw(self, screen):
@@ -104,7 +109,10 @@ def main():
                 elif event.key == pygame.K_r:
                     car = Car(*START)
                     frames_off_line = 0
-
+                elif event.key == pygame.K_UP:
+                    car.speed += 0.5
+                elif event.key == pygame.K_DOWN:
+                    car.speed = max(0.0, car.speed - 0.5)
         readings = read_sensors(car, track)                                 # SENSE
         steer = brain(readings) if autopilot else keyboard_steer()          # THINK
         car.move(steer)                                                     # ACT
