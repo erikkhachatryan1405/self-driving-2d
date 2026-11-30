@@ -72,10 +72,25 @@ def read_sensors(car, track):
 
 
 # THINK
+last_steer = 0
 def brain(readings):
     """Turn the sensor readings into a steering value from -1.0 to +1.0."""
     # TODO Step 9
-    return 0.0
+    global last_steer
+    left, right = readings[0], readings[-1]
+
+    if left and right:
+        last_steer = 0.0
+    elif left and not right:
+        last_steer = -1.0
+    elif not left and right:
+        last_steer = 1.0
+    else:
+        # Both False (lost the line): keep last_steer unchanged
+        pass
+
+    return last_steer
+
 
 
 # Manual driving
